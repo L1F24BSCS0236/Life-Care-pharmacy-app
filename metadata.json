@@ -1,0 +1,6 @@
+{
+  "name": "LifeCare Pharmacy",
+  "description": "An elegant, comprehensive Android Pharmacy Management System to manage medicine inventory, sales history, customer billing, and reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
