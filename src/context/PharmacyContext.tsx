@@ -207,7 +207,7 @@ export const PharmacyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const login = (email: string, pass: string): boolean => {
     // Admin login simulation
-    if ((email.trim().toLowerCase() === "admin@lifecare.com" || email.trim().toLowerCase() === "maarijiqbal40@gmail.com") && pass === password) {
+    if (email.trim().toLowerCase() === "admin@lifecare.com" && pass === password) {
       setCurrentUser(email);
       localStorage.setItem("lifecare_user", email);
       return true;
