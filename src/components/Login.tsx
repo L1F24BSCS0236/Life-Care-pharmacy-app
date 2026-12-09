@@ -27,12 +27,12 @@ export const Login: React.FC = () => {
 
     setLoading(true);
 
-    // Simulate standard Firebase Auth latency
+    // Simulate a demo loading state (no real identity provider).
     setTimeout(() => {
       const success = login(email, password);
       setLoading(false);
       if (!success) {
-        setError("Invalid credentials! Try email: admin@lifecare.com, password: admin123");
+        setError("Invalid demo credentials. Check the demo account details below.");
       }
     }, 800);
   };
@@ -61,7 +61,7 @@ export const Login: React.FC = () => {
             LifeCare Pharmacy
           </h2>
           <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1">
-            Secure Android Pharmacist Portal
+            Pharmacy management demo — not a production login
           </p>
         </div>
 
@@ -145,7 +145,7 @@ export const Login: React.FC = () => {
               {loading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Signing In Securely...</span>
+                  <span>Opening demo...</span>
                 </>
               ) : (
                 <span>Sign In as Admin Staff</span>
@@ -169,7 +169,7 @@ export const Login: React.FC = () => {
               Forgot Password
             </h4>
             <p className="text-xs text-slate-500 dark:text-zinc-400 mb-4">
-              Enter your admin email. The system will simulate sending a recovery link.
+              Password recovery is not available in this browser-only demo. No email will be sent.
             </p>
 
             <form onSubmit={handleForgotSubmit} className="flex flex-col gap-3">
@@ -203,7 +203,7 @@ export const Login: React.FC = () => {
                   type="submit"
                   className="px-3 py-1.5 bg-emerald-600 text-white text-[11px] font-semibold rounded-lg hover:bg-emerald-500 shadow-sm"
                 >
-                  Send Reset Link
+                  Check Recovery Availability
                 </button>
               </div>
             </form>
