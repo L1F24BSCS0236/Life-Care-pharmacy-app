@@ -222,11 +222,10 @@ export const PharmacyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setCurrentTab("dashboard");
   };
 
-  const forgotPassword = (email: string): string => {
-    if (email.trim().toLowerCase() === "admin@lifecare.com" || email.trim().toLowerCase() === "maarijiqbal40@gmail.com") {
-      return `Reset link sent successfully to ${email}. (Your current password is: ${password})`;
-    }
-    return "Email address not recognized in our pharmacy records.";
+  const forgotPassword = (_email: string): string => {
+    // This frontend-only demo has no password-reset service.
+    // Never reveal saved credentials or pretend that an email was sent.
+    return "Password recovery is not available in this demo. No reset email has been sent.";
   };
 
   const addMedicine = (medicine: Omit<Medicine, "id" | "createdAt">) => {
@@ -411,7 +410,7 @@ export const PharmacyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       sales,
       notifications,
       settings,
-      password,
+      // Never include even demonstration passwords in exported data.
       backedUpAt: new Date().toISOString()
     };
     const blob = new Blob([JSON.stringify(dataToBackup, null, 2)], {
@@ -441,10 +440,8 @@ export const PharmacyProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       if (parsed.settings) {
         setSettings(parsed.settings);
       }
-      if (parsed.password) {
-        setPassword(parsed.password);
-        localStorage.setItem("lifecare_admin_password", parsed.password);
-      }
+      // Ignore any credentials included in older backups.
+      // Restoring data must never overwrite the local demo password.
       addNotification("System Restored", "Data restore completed successfully.", "low_stock");
       return true;
     } catch (e) {
