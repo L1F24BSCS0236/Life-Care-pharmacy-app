@@ -30,7 +30,7 @@ export const Settings: React.FC = () => {
 
     const success = changePassword(oldPassword, newPassword);
     if (success) {
-      setPassMessage({ text: "Password changed successfully!", isError: false });
+      setPassMessage({ text: "Demo password updated in this browser (not secure authentication).", isError: false });
       setOldPassword("");
       setNewPassword("");
     } else {
@@ -70,8 +70,8 @@ export const Settings: React.FC = () => {
         </div>
         <div>
           <h3 className="font-bold text-slate-800 dark:text-slate-100 text-sm">{settings.pharmacyName}</h3>
-          <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">Firmware Version 4.12.0 (Stable release)</p>
-          <p className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">Licensed Secure Pharmacist Workspace</p>
+          <p className="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">Portfolio prototype · Browser-local data</p>
+          <p className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 mt-1">Demo environment — not production-ready</p>
         </div>
       </div>
 
@@ -155,7 +155,7 @@ export const Settings: React.FC = () => {
 
       {/* Change Admin password segment */}
       <div className="bg-white dark:bg-zinc-900 p-4 rounded-2xl border border-slate-100 dark:border-zinc-800 flex flex-col gap-3">
-        <h4 className="text-xs font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">Pharmacist PIN & Password</h4>
+        <h4 className="text-xs font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest">Demo Login Password</h4>
         
         <form onSubmit={handlePasswordChangeSubmit} className="flex flex-col gap-3.5 border-t border-slate-50 dark:border-zinc-850 pt-3">
           
